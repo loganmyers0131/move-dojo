@@ -1,4 +1,4 @@
-export type QuestionField = 'startup' | 'block' | 'hit' | 'counterHit' | 'name'
+export type QuestionField = 'startup' | 'block' | 'hit' | 'counterHit' | 'name' | 'hitLevel'
 
 export interface CardState {
     moveId: string
