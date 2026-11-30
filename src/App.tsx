@@ -1,31 +1,52 @@
+import { useState } from 'react'
 import { moves } from './data/loadMoves'
+import { useQuiz } from './hooks/useQuiz'
+import { QUESTION_LABELS } from './engine/quiz'
 
 function App() {
+  const { current, move, result, submit, advance } = useQuiz(moves)
+  const [answer, setAnswer] = useState('')
+
+  if (!current || !move) {
+    return (
+      <main>
+        <h1>Move Dojo</h1>
+        <p>All done! Come back later for more review.</p>
+      </main>
+    )
+  }
+
+  function handleSubmit(e: React.SyntheticEvent) {
+    e.preventDefault()
+    submit(answer)
+    setAnswer('')
+  }
+
   return (
     <main>
-    <h1>Move Dojo</h1>
-    <table>
-      <thead>
-        <tr>
-          <th>Input</th>
-          <th>Name</th>
-          <th>Startup</th>
-          <th>Block</th>
-          <th>Hit</th>
-        </tr>
-      </thead>
-      <tbody>
-        {moves.map((m) => (
-          <tr key={m.id}>
-            <td>{m.input}</td>
-            <td>{m.name}</td>
-            <td>{m.startup}</td>
-            <td>{m.block}</td>
-            <td>{m.hit}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+      <h1>Move Dojo</h1>
+      <p>
+        {QUESTION_LABELS[current.field]} of <strong>{move.input}</strong>
+        {current.field !== 'name' && move.name ? ` (${move.name})` : ''}
+      </p>
+      <small>Box {current.box}</small>
+
+      {result ? (
+        <div>
+          <p>{result.correct ? 'Correct' : 'Incorrect'}</p>
+          <p>Answer: {result.expected}</p>
+          <button onClick={advance} autoFocus>Next</button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit}>
+          <input
+            value={answer}
+            onChange={(e) => setAnswer(e.target.value)}
+            autoFocus
+          />
+          <button type="submit">Check</button>
+        </form>
+      )}
     </main>
   )
 }
