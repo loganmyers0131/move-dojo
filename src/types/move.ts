@@ -1,7 +1,7 @@
 export interface Move {
     id: string;
     character: string;
-    num: string;
+    num?: string;
     name?: string;
     altNames?: string[];
     input: string;
