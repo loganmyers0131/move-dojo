@@ -1,3 +1,4 @@
+// Kept every field a string because sometimes there is notation like an "i" or "~" to notate special things
 export interface Move {
     id: string;
     character: string;
@@ -15,10 +16,4 @@ export interface Move {
     states?: string;
     recovery: string;
     notes: string;
-}
-
-export interface CardState {
-    moveId: string;
-    box: 1 | 2 | 3 | 4 | 5;
-    lastReviewed: string;
 }

@@ -5,11 +5,16 @@ export const FIELDS: QuestionField[] = [
     'name', 'hitLevel', 'startup', 'block', 'hit', 'counterHit',
 ]
 
+// A card is identified by its ID and field
 export function cardKey(moveId: string, field: QuestionField): string {
     return `${moveId}|${field}`
 }
 
-export function syncCards(moves: Move[], saved: CardState[], now: Date): CardState[] {
+// Saved progress of a card always favors the local data and ignores new cards of the same key
+export function syncCards(moves: Move[], saved: CardState[]): CardState[] {
+    const moveById = new Map(moves.map((m) => [m.id, m]))
+    const kept = saved.filter((c) => moveById.get(c.moveId)?.[c.field])
+
     const existing = new Set(saved.map((c) => cardKey(c.moveId, c.field)))
     const fresh: CardState[] = []
 
@@ -21,9 +26,9 @@ export function syncCards(moves: Move[], saved: CardState[], now: Date): CardSta
                 moveId: move.id,
                 field,
                 box: 1,
-                lastReviewed: new Date(0).toISOString(),
+                lastReviewed: new Date(0).toISOString(),   // sets the date to a very long time ago so the new card is always due
             })
         }
     }
-    return [...saved, ...fresh]
+    return [...kept, ...fresh]
 }

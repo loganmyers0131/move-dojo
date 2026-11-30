@@ -4,6 +4,20 @@
 
 When learning a new fighting game, memorizing and becoming familiar with attacks and strings can be difficult. Aspects like button inputs, frame data (including startup, active, and recovery), safety on block, and hitboxes are all relevant information to know. Depending on the game knowledge like this is very nice to have to give yourself an advantage, but memorizing it isn't easy.
 
+- Note: hitboxes where not included into the MVP because of their difficulty to be retrieved and textually represented
+
+## Demo
+
+### Example
+
+image 1
+
+image 2
+
+### Video
+
+TODO
+
 ## How It Works
 
 - Creates quizzes based on a movelist for fighting game characters (Currently just for Tekken 8)
@@ -11,13 +25,14 @@ When learning a new fighting game, memorizing and becoming familiar with attacks
 - Creates card sets for user-defined groups
 - Reinforces learning through spaced repetiton
 
-[System diagram (PDF)](Flowchart-move-dojo.pdf)
+![System diagram](flowchart.png)
 
 ## Tech Stack
 
 - **Language:** Typescript
 - **Libraries:** React
 - **External tools:** Vite, Vitest, ESLint
+- **Data storage:** browser localStorage, JSON
 
 ## Setup
 
@@ -80,7 +95,9 @@ Moves are in `src/data/moves.json`. Every field is a string with Wavu Wiki's not
 Move data comes from [Wavu Wiki](https://wavu.wiki).
 
 ## Roadmap
-
+- [x] Core quiz
+- [x] Local storage
+- [x] Test cases
 - [x] Move data from Wavu Wiki (Kazuya)
 - [x] Leitner box scheduling and answer checking
 - [ ] Home screen and more characters

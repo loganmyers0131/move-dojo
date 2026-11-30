@@ -15,7 +15,8 @@ export interface Result {
 
 export function useQuiz(moves: Move[]) {
     const moveById = useMemo(() => new Map(moves.map((m) => [m.id, m])), [moves])
-    const [cards, setCards] = useState<CardState[]>(() => syncCards(moves, loadCards(), new Date()))
+    const [cards, setCards] = useState<CardState[]>(() => syncCards(moves, loadCards()))
+    // Using the current state because otherwise the card would be swapped immediately after submission
     const [current, setCurrent] = useState<CardState | undefined>(() => pickNextDue(cards, new Date()))
     const [result, setResult] = useState<Result | null>(null)
     const move = current ? moveById.get(current.moveId) : undefined

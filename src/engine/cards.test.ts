@@ -26,14 +26,14 @@ function makeMove(overrides: Partial<Move> = {}): Move {
 
 describe('syncCards', () => {
     it('creates one card per field that has a value', () => {
-        const cards = syncCards([makeMove()], [], NOW)
+        const cards = syncCards([makeMove()], [])
         expect(cards.map((c) => c.field)).toEqual([
             'name', 'hitLevel', 'startup', 'block', 'hit',
         ])
     })
 
     it('skips fields that are missing or empty', () => {
-        const cards = syncCards([makeMove({ hit: '', name: undefined })], [], NOW)
+        const cards = syncCards([makeMove({ hit: '', name: undefined })], [])
         const fields = cards.map((c) => c.field)
         expect(fields).not.toContain('hit')
         expect(fields).not.toContain('name')
@@ -41,17 +41,17 @@ describe('syncCards', () => {
     })
 
     it('creates a counterHit card when the move has one', () => {
-        const cards = syncCards([makeMove({ counterHit: '+29a(+23)'})], [], NOW)
+        const cards = syncCards([makeMove({ counterHit: '+29a(+23)'})], [])
         expect(cards.map((c) => c.field)).toContain('counterHit')
     })
 
     it('creates cards for every move', () => {
         const moves = [makeMove(), makeMove({ id: 'Kazuya-f,F+3' })]
-        expect(syncCards(moves, [], NOW)).toHaveLength(10)
+        expect(syncCards(moves, [])).toHaveLength(10)
     })
 
     it('starts new cards in box 1 and due immediately', () => {
-        const cards = syncCards([makeMove()], [], NOW)
+        const cards = syncCards([makeMove()], [])
         for (const card of cards) {
             expect(card.box).toBe(1)
             expect(isDue(card, NOW)).toBe(true)
@@ -59,8 +59,8 @@ describe('syncCards', () => {
     })
 
     it('does not create duplicates when run twice', () => {
-        const one = syncCards([makeMove()], [], NOW)
-        const two = syncCards([makeMove()], one, NOW)
+        const one = syncCards([makeMove()], [])
+        const two = syncCards([makeMove()], one)
         expect(two).toHaveLength(one.length)
     })
 
@@ -73,16 +73,16 @@ describe('syncCards', () => {
                 lastReviewed: '2026-11-20T00:00:00.000Z',
             },
         ]
-        const cards = syncCards([makeMove()], saved, NOW)
+        const cards = syncCards([makeMove()], saved)
         const startup = cards.find((c) => c.field === 'startup')
         expect(startup?.box).toBe(4)
         expect(startup?.lastReviewed).toBe('2026-11-20T00:00:00.000Z')
     })
 
     it('adds cards for a newly added move without touching saved ones', () => {
-        const first = syncCards([makeMove()], [], NOW)
+        const first = syncCards([makeMove()], [])
         const moves = [makeMove(), makeMove({ id: 'Kazuya-f,F+3' })]
-        const result = syncCards(moves, first, NOW)
+        const result = syncCards(moves, first)
         expect(result).toHaveLength(10)
         expect(result.slice(0, 5)).toEqual(first)
     })

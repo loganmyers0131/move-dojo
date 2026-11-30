@@ -22,6 +22,7 @@ function App() {
     setAnswer('')
   }
 
+  // when the quizzed field is name show the move input instead of the name
   return (
     <main>
       <h1>Move Dojo</h1>
