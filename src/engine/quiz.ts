@@ -23,3 +23,7 @@ export const QUESTION_LABELS: Record<QuestionField, string> = {
     hit: 'Frame advantage on hit',
     counterHit: 'Frame advantage on counter hit',
 }
+
+export function filterByFields(cards: CardState[], fields: QuestionField[]): CardState[] {
+    return cards.filter((c) => fields.includes(c.field))
+}
