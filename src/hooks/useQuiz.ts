@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import type { Move } from '../types/move'
-import type { CardState } from '../types/card'
-import { syncCards, cardKey } from '../engine/cards'
+import type { CardState, QuestionField } from '../types/card'
+import { syncCards, cardKey, FIELDS } from '../engine/cards'
 import { loadCards, saveCards } from '../engine/storage'
-import { pickNextDue } from '../engine/quiz'
+import { pickNextDue, filterByFields } from '../engine/quiz'
 import { isCorrect } from '../engine/answer'
 import { review } from '../engine/leitner'
 
@@ -13,13 +13,25 @@ export interface Result {
     expected: string
 }
 
+function pickFrom(cards: CardState[], fields: QuestionField[]): CardState | undefined {
+    return pickNextDue(filterByFields(cards, fields), new Date())
+}
+
 export function useQuiz(moves: Move[]) {
     const moveById = useMemo(() => new Map(moves.map((m) => [m.id, m])), [moves])
     const [cards, setCards] = useState<CardState[]>(() => syncCards(moves, loadCards()))
+    const [fields, setFields] = useState<QuestionField[]>(FIELDS)
     // Using the current state because otherwise the card would be swapped immediately after submission
-    const [current, setCurrent] = useState<CardState | undefined>(() => pickNextDue(cards, new Date()))
+    const [current, setCurrent] = useState<CardState | undefined>(() => pickFrom(cards, fields))
     const [result, setResult] = useState<Result | null>(null)
     const move = current ? moveById.get(current.moveId) : undefined
+
+    function toggleField(field: QuestionField) {
+        const next = fields.includes(field) ? fields.filter((f) => f !== field) : [...fields, field]
+        setFields(next)
+        setResult(null)
+        setCurrent(pickFrom(cards, next))
+    }
 
     function submit(given: string) {
         if (!current || !move) return
@@ -37,8 +49,8 @@ export function useQuiz(moves: Move[]) {
 
     function advance() {
         setResult(null)
-        setCurrent(pickNextDue(cards, new Date()))
+        setCurrent(pickFrom(cards, fields))
     }
 
-    return { current, move, result, submit, advance }
+    return { current, move, result, fields, toggleField, submit, advance }
 }
