@@ -10,13 +10,12 @@ When learning a new fighting game, memorizing and becoming familiar with attacks
 
 ### Example
 
-image 1
-
-image 2
+![A startup question](docs/stepone.png)
+![Feedback after a correct answer](docs/steptwo.png)
 
 ### Video
 
-TODO
+https://youtu.be/GH8_HEMcwJM
 
 ## How It Works
 
